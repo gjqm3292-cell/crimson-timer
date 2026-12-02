@@ -1,4 +1,4 @@
-const CACHE = 'crimson-timer-v05-' + self.registration.scope;
+const CACHE = 'crimson-timer-v06-' + self.registration.scope;
 const PREFIX = 'crimson-timer-';
 const ROOT = new URL('./', self.location.href);
 const INDEX = new URL('index.html', ROOT).href;
