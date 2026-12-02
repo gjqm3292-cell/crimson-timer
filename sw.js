@@ -1,10 +1,10 @@
-const CACHE = 'crimson-timer-v02-' + self.registration.scope;
+const CACHE = 'crimson-timer-v03-' + self.registration.scope;
 const PREFIX = 'crimson-timer-';
 const ROOT = new URL('./', self.location.href);
 const INDEX = new URL('index.html', ROOT).href;
 const FILES = ['index.html','manifest.json','icon-180.png','icon-192.png','icon-512.png'].map(f => new URL(f, ROOT).href);
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)));
+  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES.map(url => new Request(url, {cache: 'reload'})))));
 });
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
