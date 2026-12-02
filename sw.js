@@ -1,4 +1,4 @@
-const CACHE = 'crimson-timer-v10-' + self.registration.scope;
+const CACHE = 'crimson-timer-v11-' + self.registration.scope;
 const PREFIX = 'crimson-timer-';
 const ROOT = new URL('./', self.location.href);
 const INDEX = new URL('index.html', ROOT).href;
@@ -34,3 +34,5 @@ self.addEventListener('fetch', event => {
     })());
   }
 });
+
+self.addEventListener('message', event => { if (event.data?.type === 'CRIMSON_ACTIVATE') event.waitUntil(self.skipWaiting()); });
