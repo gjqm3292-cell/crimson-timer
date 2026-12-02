@@ -1,4 +1,4 @@
-const CACHE = 'crimson-timer-v04-' + self.registration.scope;
+const CACHE = 'crimson-timer-v05-' + self.registration.scope;
 const PREFIX = 'crimson-timer-';
 const ROOT = new URL('./', self.location.href);
 const INDEX = new URL('index.html', ROOT).href;
@@ -22,7 +22,7 @@ self.addEventListener('fetch', event => {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE);
       try {
-        const response = await fetch(req);
+        const response = await fetch(req, {cache: 'no-cache'});
         if (response.ok) { await cache.put(INDEX, response.clone()); return response; }
         return (await cache.match(INDEX)) || response;
       } catch (error) { return (await cache.match(INDEX)) || Response.error(); }
